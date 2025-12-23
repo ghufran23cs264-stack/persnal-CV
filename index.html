@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghufran CV</title>
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Light Theme */
+        :root {
+            --bg-color: #f6e9f7;
+            --text-color: #2d033b;
+            --section-bg: #ffffff;
+            --hover-bg: #f0d9f4;
+            --accent: #a14fc5;
+        }
+
+        /* Dark Theme */
+        body.dark-mode {
+            --bg-color: #1c1026;
+            --text-color: #ffffff;
+            --section-bg: #2b163a;
+            --hover-bg: #3b1d52;
+            --accent: #d08cff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            transition: 0.5s;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .header-text {
+            flex-grow: 1;
+        }
+
+        .name {
+            font-size: 2.3rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        #modeBtn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #modeBtn:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Sections */
+        .section {
+            background-color: var(--section-bg);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .section:hover {
+            background-color: var(--hover-bg);
+            transform: translateY(-6px);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        .animate-fade {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header animate-fade">
+    <img src="12.jpg" alt="Profile Picture" class="profile-img">
+
+    <div class="header-text">
+        <h1 class="name">Ghufran Talab Fathi Omar Alomar</h1>
+        <p class="subtitle">Networking Student | IT Enthusiast</p>
+    </div>
+
+    <button id="modeBtn">Dark Mode 🌙</button>
+</header>
+
+<main class="container">
+
+    <section class="section animate-fade">
+        <h2>About Me</h2>
+        <p>
+            Information Technology student specializing in computer networks.
+            Interested in networking fundamentals, IPv6, virtualization concepts,
+            and GUI-based applications. Passionate about continuous learning and self-development.
+        </p>
+    </section>
+
+    <section class="section animate-fade">
+        <h2>Skills</h2>
+        <ul>
+            <li>Networking Basics (IPv4 / IPv6)</li>
+            <li>Web Development: HTML, CSS, JavaScript</li>
+            <li>Backend Basics: PHP</li>
+            <li>Version Control: Git & GitHub</li>
+        </ul>
+    </section>
+
+    <section class="section animate-fade">
+        <h2>Education</h2>
+        <h3>University of Mosul</h3>
+        <p>College of Computer Science and Mathematics</p>
+        <p>Department of Computer Networks</p>
+    </section>
+
+    <section class="section animate-fade">
+        <h2>Projects</h2>
+        <h4>Personal CV Website</h4>
+        <p>
+            A responsive CV website built using pure HTML, CSS, and JavaScript,
+            featuring animations and dark/light mode.
+        </p>
+    </section>
+
+    <section class="section animate-fade">
+        <h2>Contact</h2>
+        <p><b>Email:</b>
+            <a href="mailto:ghufran.23cs264@student.uomosul.edu.iq">
+                ghufran.23cs264@student.uomosul.edu.iq
+            </a>
+        </p>
+        <p><b>GitHub:</b>
+            <a href="https://github.com/your-username" target="_blank">View Profile</a>
+        </p>
+    </section>
+
+</main>
+
+<script>
+    const modeBtn = document.getElementById("modeBtn");
+
+    modeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            modeBtn.innerHTML = "Light Mode ☀️";
+        } else {
+            modeBtn.innerHTML = "Dark Mode 🌙";
+        }
+    });
+</script>
+
+</body>
+</html>
